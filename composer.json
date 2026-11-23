@@ -1,0 +1,59 @@
+{
+    "name": "webpatser/resonate-upstream",
+    "description": "Subscribe a Resonate server to external sockets (Socket.IO v4 or plain websocket) and pass their messages on to channels or the queue",
+    "keywords": ["resonate", "socket.io", "websocket", "upstream", "broadcasting", "laravel"],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Christoph Kempen",
+            "email": "christoph@downsized.nl"
+        }
+    ],
+    "require": {
+        "php": "^8.6",
+        "illuminate/contracts": "^13.0",
+        "illuminate/support": "^13.0",
+        "psr/log": "^3.0",
+        "webpatser/fledge-fiber": "^13.43.0.3",
+        "webpatser/fledge-loop": "^0.1",
+        "webpatser/resonate": "^1.4"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.10",
+        "laravel/pint": "^1.30",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.0",
+        "phpstan/phpstan": "^2.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webpatser\\ResonateUpstream\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webpatser\\ResonateUpstream\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webpatser\\ResonateUpstream\\UpstreamServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "@php -d zend.assertions=1 -d assert.exception=1 vendor/bin/pest",
+        "lint": "pint --test",
+        "analyse": "@php -d memory_limit=-1 vendor/bin/phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

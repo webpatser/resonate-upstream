@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: PHP 8.6
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          coverage: none
+          tools: composer:v2
+          ini-values: zend.assertions=1, assert.exception=1
+
+      - name: Install dependencies
+        run: composer install --no-progress --no-interaction --prefer-dist
+
+      - name: Audit dependencies for known vulnerabilities
+        run: composer audit --no-dev
+
+      - name: Check code style
+        run: ./vendor/bin/pint --test
+
+      - name: Run static analysis
+        run: php -d memory_limit=-1 vendor/bin/phpstan analyse
+
+      - name: Run tests
+        run: php -d zend.assertions=1 -d assert.exception=1 vendor/bin/pest
