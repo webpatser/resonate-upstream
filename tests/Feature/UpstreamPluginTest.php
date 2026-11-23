@@ -242,6 +242,7 @@ it('joins and leaves the rooms of the room resolver, which gets the source name'
 });
 
 it('registers no tick without a room resolver', function (): void {
+    Bus::fake();
     upstream(['alpha' => sourceConfig()], ['alpha' => new FakeConnector(FakeTransport::withHandshake())]);
     $plugin = upstreamPlugin();
 
@@ -306,6 +307,7 @@ it('sets the heartbeat while connected and removes it when the connection drops'
 });
 
 it('does not touch the cache in boot', function (): void {
+    Bus::fake();
     upstream(['alpha' => sourceConfig()], ['alpha' => new FakeConnector(FakeTransport::withHandshake())]);
     $plugin = upstreamPlugin();
     $ownership = app(Ownership::class);
@@ -649,6 +651,7 @@ it('names the outlets that are on in the start line', function (): void {
 });
 
 it('logs to the configured log channel, and to the default channel without one', function (?string $channel): void {
+    Bus::fake();
     CapturingLogChannel::$handler = null;
     config()->set('logging.channels.capturing', ['driver' => 'custom', 'via' => CapturingLogChannel::class]);
     config()->set('logging.default', $channel === null ? 'capturing' : 'null');
