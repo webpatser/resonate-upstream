@@ -5,7 +5,7 @@ All notable changes to `webpatser/resonate-upstream` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-11-23
 
 Initial release. Requires PHP 8.6, Laravel 13, `webpatser/resonate` `^1.4` and `webpatser/fledge-fiber` `^13.43.0.3`.
 
