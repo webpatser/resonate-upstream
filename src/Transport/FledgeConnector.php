@@ -104,6 +104,7 @@ final class FledgeConnector implements TransportConnector
      * nothing Fledge keeps a reference to can pile up subscriptions on it
      * across reconnects.
      */
+    #[\Override]
     public function connect(?Cancellation $cancellation = null): Transport
     {
         if ($cancellation?->isRequested() === true) {

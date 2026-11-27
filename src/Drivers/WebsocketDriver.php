@@ -109,36 +109,43 @@ final class WebsocketDriver implements UpstreamDriver
         }
     }
 
+    #[\Override]
     public function onMessage(Closure $callback): void
     {
         $this->onMessage = $callback;
     }
 
+    #[\Override]
     public function onConnected(Closure $callback): void
     {
         $this->onConnected = $callback;
     }
 
+    #[\Override]
     public function onDisconnected(Closure $callback): void
     {
         $this->onDisconnected = $callback;
     }
 
+    #[\Override]
     public function setRooms(array $rooms): void
     {
         // A plain websocket has no rooms.
     }
 
+    #[\Override]
     public function isConnected(): bool
     {
         return $this->connected;
     }
 
+    #[\Override]
     public function isStopped(): bool
     {
         return $this->stopped;
     }
 
+    #[\Override]
     public function run(): void
     {
         if ($this->running || $this->stopped) {
@@ -169,6 +176,7 @@ final class WebsocketDriver implements UpstreamDriver
         }
     }
 
+    #[\Override]
     public function stop(): void
     {
         if ($this->stopped) {

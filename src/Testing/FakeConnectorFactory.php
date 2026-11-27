@@ -45,6 +45,7 @@ final class FakeConnectorFactory implements ConnectorFactory
     /**
      * @throws Throwable The failure scripted for the source.
      */
+    #[\Override]
     public function connector(ConnectionSpec $connection): TransportConnector
     {
         $this->requested[] = $connection;

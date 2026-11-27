@@ -23,6 +23,7 @@ final class SourceLogger extends AbstractLogger
     /**
      * @param  array<mixed>  $context
      */
+    #[\Override]
     public function log($level, string|Stringable $message, array $context = []): void
     {
         $this->logger->log($level, sprintf('resonate-upstream [%s]: %s', $this->source, $message), $context);

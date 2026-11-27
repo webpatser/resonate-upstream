@@ -26,6 +26,7 @@ final class FledgeTransport implements Transport
 
     public function __construct(private readonly WebsocketConnection $connection) {}
 
+    #[\Override]
     public function send(string $frame): void
     {
         if ($this->closing || $this->connection->isClosed()) {
@@ -39,6 +40,7 @@ final class FledgeTransport implements Transport
         }
     }
 
+    #[\Override]
     public function receive(?float $timeout = null): ?string
     {
         $cancellation = $timeout === null ? null : new TimeoutCancellation(max(0.0, $timeout));
@@ -54,6 +56,7 @@ final class FledgeTransport implements Transport
         }
     }
 
+    #[\Override]
     public function close(): void
     {
         if ($this->closing) {
@@ -69,6 +72,7 @@ final class FledgeTransport implements Transport
         }
     }
 
+    #[\Override]
     public function isClosed(): bool
     {
         return $this->closing || $this->connection->isClosed();

@@ -5,6 +5,12 @@ All notable changes to `webpatser/resonate-upstream` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-27
+
+### Changed
+
+- `#[\Override]` on every method that overrides a parent method or implements an interface method.
+
 ## [0.1.0] - 2026-11-23
 
 Initial release. Requires PHP 8.6, Laravel 13, `webpatser/resonate` `^1.4` and `webpatser/fledge-fiber` `^13.43.0.3`.
@@ -27,4 +33,5 @@ Initial release. Requires PHP 8.6, Laravel 13, `webpatser/resonate` `^1.4` and `
 - `Contracts\ConnectorFactory::connector(Transport\ConnectionSpec $connection)`, built from public types only.
 - Fakes in `Testing`: `FakeTransport`, `FakeConnector` and `FakeConnectorFactory`.
 
+[0.1.1]: https://github.com/webpatser/resonate-upstream/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/webpatser/resonate-upstream/releases/tag/v0.1.0

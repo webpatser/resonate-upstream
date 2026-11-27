@@ -36,6 +36,7 @@ final class SocketIoDriver implements UpstreamDriver
         return $this->client;
     }
 
+    #[\Override]
     public function onMessage(Closure $callback): void
     {
         $this->client->onMessage(static function (string $event, array $arguments) use ($callback): void {
@@ -43,6 +44,7 @@ final class SocketIoDriver implements UpstreamDriver
         });
     }
 
+    #[\Override]
     public function onConnected(Closure $callback): void
     {
         $this->client->onConnected(static function (string $sessionId) use ($callback): void {
@@ -50,31 +52,37 @@ final class SocketIoDriver implements UpstreamDriver
         });
     }
 
+    #[\Override]
     public function onDisconnected(Closure $callback): void
     {
         $this->client->onDisconnected($callback);
     }
 
+    #[\Override]
     public function setRooms(array $rooms): void
     {
         $this->client->setRooms($rooms);
     }
 
+    #[\Override]
     public function run(): void
     {
         $this->client->run();
     }
 
+    #[\Override]
     public function stop(): void
     {
         $this->client->stop();
     }
 
+    #[\Override]
     public function isConnected(): bool
     {
         return $this->client->isConnected();
     }
 
+    #[\Override]
     public function isStopped(): bool
     {
         return $this->client->isStopped();

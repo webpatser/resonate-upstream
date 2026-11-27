@@ -106,6 +106,7 @@ final class UpstreamPlugin implements ServerPlugin, TickScheduler
     /**
      * Build the drivers and start one fiber per source. Awaits nothing.
      */
+    #[\Override]
     public function boot(PluginContext $context): void
     {
         if ($this->booted) {
@@ -143,6 +144,7 @@ final class UpstreamPlugin implements ServerPlugin, TickScheduler
      *
      * @return array<int, array{interval: float, callback: callable():void}>
      */
+    #[\Override]
     public function ticks(): array
     {
         foreach ($this->sources as $running) {

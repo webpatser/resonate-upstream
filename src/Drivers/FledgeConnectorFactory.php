@@ -21,6 +21,7 @@ use Webpatser\ResonateUpstream\Transport\FledgeConnector;
  */
 final class FledgeConnectorFactory implements ConnectorFactory
 {
+    #[\Override]
     public function connector(ConnectionSpec $connection): TransportConnector
     {
         return new FledgeConnector(

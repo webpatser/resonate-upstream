@@ -88,6 +88,7 @@ final class FakeTransport implements Transport
         return $this;
     }
 
+    #[\Override]
     public function send(string $frame): void
     {
         if ($this->closed) {
@@ -97,6 +98,7 @@ final class FakeTransport implements Transport
         $this->sent[] = $frame;
     }
 
+    #[\Override]
     public function receive(?float $timeout = null): ?string
     {
         $this->receiveTimeouts[] = $timeout;
@@ -130,6 +132,7 @@ final class FakeTransport implements Transport
         }
     }
 
+    #[\Override]
     public function close(): void
     {
         $this->closeCalls++;
@@ -142,6 +145,7 @@ final class FakeTransport implements Transport
         $this->wake();
     }
 
+    #[\Override]
     public function isClosed(): bool
     {
         return $this->closed;

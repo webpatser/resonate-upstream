@@ -29,6 +29,7 @@ class UpstreamServiceProvider extends ServiceProvider
     /**
      * Register the package services.
      */
+    #[\Override]
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/resonate-upstream.php', 'resonate-upstream');

@@ -38,6 +38,7 @@ final class FakeConnector implements TransportConnector
         return $this;
     }
 
+    #[\Override]
     public function connect(?Cancellation $cancellation = null): Transport
     {
         $this->attempts++;
